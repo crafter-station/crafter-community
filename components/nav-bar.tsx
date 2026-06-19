@@ -17,7 +17,7 @@ export function NavBar() {
   return (
     <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 h-12 flex items-center justify-between">
-        <Link href="/" className="text-emerald-400 font-mono text-sm font-bold tracking-tight">
+        <Link href="/" className="text-emerald-400 font-mono text-sm font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm">
           crafter-community
         </Link>
 
