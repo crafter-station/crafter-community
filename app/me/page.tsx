@@ -30,7 +30,7 @@ export default async function MePage() {
           </p>
           <Link
             href="/claim"
-            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-colors"
+            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             reclamar perfil →
           </Link>
@@ -43,7 +43,7 @@ export default async function MePage() {
     <div className="max-w-xl mx-auto px-4 py-10">
       <div className="mb-8">
         <div className="text-xs text-emerald-400 font-mono mb-1">// my_profile</div>
-        <h1 className="text-2xl font-bold font-mono tracking-tight mb-2">
+        <h1 className="text-2xl font-bold font-mono tracking-tight mb-2" style={{ textWrap: "balance" } as React.CSSProperties}>
           <span className="text-emerald-400">&gt;_</span> tu perfil
         </h1>
         <p className="text-sm text-muted-foreground font-mono">

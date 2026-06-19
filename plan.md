@@ -30,7 +30,7 @@ claim_requests     — id, memberId, clerkUserId, createdAt
 
 ### 5. Páginas y rutas
 - `/` — Landing: hero terminal, stats (N miembros, N proyectos), CTA
-- `/directory` — Directorio paginado (SSR, 439 miembros), búsqueda + filtros
+- `/directory` — Directorio paginado (SSR, 387 miembros), búsqueda + filtros
 - `/members/[slug]` — Perfil público del miembro
 - `/claim` — Auth-gated: buscar tu nombre, reclamar perfil
 - `/me` — Auth-gated: editar perfil propio (bio, links, foto, phone visibility)
@@ -52,7 +52,7 @@ claim_requests     — id, memberId, clerkUserId, createdAt
 
 ### 8. Script scrape de teléfonos (documentado, no ejecutado)
 - `scripts/scrape-phones.ts` — usa Playwright para abrir WhatsApp Web
-- Itera sobre los 439 miembros, extrae número del perfil
+- Itera sobre los 387 miembros, extrae número del perfil
 - Guarda en `data/phones.json` (gitignored)
 - Este script requiere sesión activa del dueño
 

@@ -37,7 +37,7 @@ export function ClerkAuthSection() {
     return (
       <Link
         href="/sign-in"
-        className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-colors border border-border px-3 py-1.5 rounded hover:border-emerald-400/30"
+        className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-interactive border border-border px-3 py-1.5 rounded hover:border-emerald-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
       >
         sign_in
       </Link>
@@ -55,7 +55,7 @@ export function ClerkAuthSection() {
         <div className="flex items-center gap-3">
           <Link
             href="/claim"
-            className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-colors"
+            className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-colors duration-150"
           >
             claim_profile
           </Link>
@@ -72,7 +72,7 @@ export function ClerkAuthSection() {
       <SIB mode="modal">
         <button
           type="button"
-          className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-colors border border-border px-3 py-1.5 rounded hover:border-emerald-400/30"
+          className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-interactive border border-border px-3 py-1.5 rounded hover:border-emerald-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
         >
           sign_in
         </button>

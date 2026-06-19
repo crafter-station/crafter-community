@@ -89,7 +89,7 @@ border-zinc-800 / #27272a — bordes de cards
 #### Landing Hero
 ```
 > crafter-community
-  439 builders. 25+ proyectos. 1 hub.
+  387 builders. 25+ proyectos. 1 hub.
   [explorar directorio ↗]
 ```
 
