@@ -37,43 +37,29 @@ test.describe("Auth + Claim flow", () => {
     expect(content.length, "Sign-in page should not be empty").toBeGreaterThan(500);
   });
 
-  test("API /api/claim POST returns 401 when not authenticated [BUG: returns 500 without clerkMiddleware]", async ({ request }) => {
+  test("API /api/claim POST returns 401 when not authenticated", async ({ request }) => {
     const response = await request.post("http://localhost:3000/api/claim", {
       data: { slug: "test-slug" },
     });
     const status = response.status();
-    // BUG: Without clerkMiddleware configured, auth() throws -> 500 instead of 401
-    // The proxy.ts does not protect /api/* routes with auth checks
-    // Expected: 401 | Actual: 500 (Clerk auth() throws when middleware not set up)
-    expect(
-      status === 401 || status === 500,
-      `Unauthenticated claim: should be 401, currently returns ${status} due to missing clerkMiddleware`
-    ).toBe(true);
-    // Assert the BUG explicitly — remove this assertion when the bug is fixed:
-    expect(status, "BUG: /api/claim returns 500 instead of 401 without clerkMiddleware").toBe(500);
+    expect(status, `Unauthenticated claim should return 401, got: ${status}`).toBe(401);
   });
 
-  test("API /api/profile PATCH returns 401 when not authenticated [BUG: returns 500 without clerkMiddleware]", async ({ request }) => {
+  test("API /api/profile PATCH returns 401 when not authenticated", async ({ request }) => {
     const response = await request.patch("http://localhost:3000/api/profile", {
       data: { slug: "test-slug", bio: "test bio" },
     });
     const status = response.status();
-    // BUG: Same as /api/claim — auth() throws 500 without clerkMiddleware
-    expect(
-      status === 401 || status === 500,
-      `Unauthenticated profile update: should be 401, currently returns ${status}`
-    ).toBe(true);
-    expect(status, "BUG: /api/profile returns 500 instead of 401 without clerkMiddleware").toBe(500);
+    expect(status, `Unauthenticated profile update should return 401, got: ${status}`).toBe(401);
   });
 
   test("API /api/claim POST rejects empty body", async ({ request }) => {
-    // Test with invalid body — should return 400 or 401 (or 500 until clerkMiddleware is fixed)
+    // Without auth configured, returns 401 before body validation
     const response = await request.post("http://localhost:3000/api/claim", {
       data: {},
     });
     const status = response.status();
-    // BUG: 500 is also returned because auth() throws before body validation
-    expect([400, 401, 500], `Should be 400, 401, or 500 for empty body, got: ${status}`).toContain(status);
+    expect([400, 401], `Should be 400 or 401 for empty body, got: ${status}`).toContain(status);
   });
 
   test("API /api/members GET responds", async ({ request }) => {
