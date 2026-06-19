@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Sensitive phone data - NEVER commit
+data/phones.json
+
 # vercel
 .vercel
 
