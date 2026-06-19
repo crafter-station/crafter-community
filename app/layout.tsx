@@ -51,7 +51,7 @@ export default function RootLayout({
                   href="https://crafter.run"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:underline"
+                  className="text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
                 >
                   crafter station
                 </a>

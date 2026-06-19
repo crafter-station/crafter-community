@@ -102,7 +102,7 @@ export function ClaimFlow({ members, userId }: ClaimFlowProps) {
             type="button"
             onClick={handleClaim}
             disabled={isPending}
-            className="flex-1 bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-4 rounded hover:bg-emerald-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-4 rounded hover:bg-emerald-300 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isPending ? "reclamando..." : "confirmar claim"}
           </button>
@@ -112,7 +112,7 @@ export function ClaimFlow({ members, userId }: ClaimFlowProps) {
               setSelected(null);
               setStep("search");
             }}
-            className="border border-border font-mono text-sm py-2 px-4 rounded hover:border-emerald-400/30 transition-colors"
+            className="border border-border font-mono text-sm py-2 px-4 rounded hover:border-emerald-400/30 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             volver
           </button>
@@ -132,10 +132,14 @@ export function ClaimFlow({ members, userId }: ClaimFlowProps) {
       <div className="text-xs text-emerald-400 font-mono mb-4">// buscar_nombre</div>
 
       <div className="relative mb-4">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-mono text-xs pointer-events-none">
+        <label htmlFor="claim-search" className="sr-only">
+          Tu nombre en el grupo
+        </label>
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-mono text-xs pointer-events-none" aria-hidden="true">
           &gt;_
         </span>
         <Input
+          id="claim-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="tu nombre en el grupo..."
@@ -161,7 +165,7 @@ export function ClaimFlow({ members, userId }: ClaimFlowProps) {
                 type="button"
                 onClick={() => handleSelect(m)}
                 className={cn(
-                  "w-full text-left flex items-center justify-between px-3 py-2.5 rounded border transition-colors",
+                  "w-full text-left flex items-center justify-between px-3 py-2.5 rounded border transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98]",
                   alreadyMine
                     ? "border-emerald-400/30 bg-emerald-400/5"
                     : "border-border hover:border-emerald-400/30 hover:bg-card/80"
