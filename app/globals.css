@@ -114,7 +114,7 @@
       scroll-behavior: auto !important;
     }
     /* Re-allow non-motion transitions for interactive feedback */
-    *, *::before, *::after {
+    button, a, input, [role="switch"] {
       transition-property: opacity, color, background-color, border-color !important;
       transition-duration: 150ms !important;
     }
