@@ -98,7 +98,7 @@ export default function HomePage() {
                 className="group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98]"
               >
                 <div className="flex items-start justify-between gap-2 mb-1">
-                  <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors truncate">
+                  <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-interactive truncate">
                     {p.title}
                   </span>
                   <span className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5 shrink-0">
