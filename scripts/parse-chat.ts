@@ -2,7 +2,7 @@
 /**
  * parse-chat.ts
  * Parsea /Users/shiara/Downloads/_chat.txt y genera:
- *   data/members.json  — 428+ miembros con message count
+ *   data/members.json  — 440 miembros (incluye contactos sin nombre guardado)
  *   data/projects.json — proyectos reales extraídos del chat
  *
  * Run: pnpm parse-chat
@@ -218,10 +218,11 @@ function processMessage() {
   if (!currentAuthor || !currentMessage) return;
 
   const name = currentAuthor.trim();
-  // Skip phone numbers as author names (unsaved contacts)
-  if (isPhoneNumber(name)) return;
+  // Phone-number contacts (unsaved members) are real group participants — include them.
+  // They appear in the directory with messageCount=0 since their only activity is
+  // join/leave system events, not real messages.
 
-  // Track all named appearances (join, leave, media, text — everything)
+  // Track all appearances (join, leave, media, text — everything), including phone numbers
   memberAppearances.add(name);
   if (!memberFirst.has(name)) memberFirst.set(name, currentDate);
   memberLast.set(name, currentDate);
