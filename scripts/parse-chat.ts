@@ -315,20 +315,31 @@ const members: MemberEntry[] = allSortedMembers.map(([name, count], index) => {
 });
 
 // Build projects array - deduplicated, real projects only
-const projects: ProjectEntry[] = [...projectMap.values()].filter(
-  (p) =>
-    // Filter out sub-paths of repos (pull requests, specific pet pages, etc.)
-    !p.url.includes("/pull/") &&
-    !p.url.includes("/pets/") &&
-    !p.url.includes("/join/") &&
-    !p.url.includes("/blob/") &&
-    !p.url.includes("/commit/") &&
-    !p.url.includes("/issues/") &&
-    !p.url.includes("/actions") &&
-    !p.url.includes("/releases") &&
-    // Remove profile-only GitHub URLs (no repo name = just user profile)
-    !(p.url.match(/^https:\/\/github\.com\/[\w-]+\/?$/) !== null)
-);
+const projects: ProjectEntry[] = [...projectMap.values()]
+  .map((p) => ({
+    ...p,
+    // Normalize .git suffix in URLs and titles
+    url: p.url.replace(/\.git$/, ""),
+    title: p.title.replace(/\.git$/, ""),
+  }))
+  .filter(
+    (p) =>
+      // Filter out sub-paths of repos (pull requests, specific pet pages, etc.)
+      !p.url.includes("/pull/") &&
+      !p.url.includes("/pets/") &&
+      !p.url.includes("/join/") &&
+      !p.url.includes("/blob/") &&
+      !p.url.includes("/commit/") &&
+      !p.url.includes("/issues/") &&
+      !p.url.includes("/actions") &&
+      !p.url.includes("/releases") &&
+      // Remove profile-only GitHub URLs (no repo name = just user profile)
+      !(p.url.match(/^https:\/\/github\.com\/[\w-]+\/?$/) !== null) &&
+      // Remove GitHub org pages (e.g. github.com/orgs/crafter-station — not a project repo)
+      !p.url.includes("github.com/orgs/") &&
+      // Remove entries with empty authorSlug (author name not identifiable, e.g. "~ .")
+      p.authorSlug.trim() !== ""
+  );
 
 // Write output
 fs.mkdirSync(OUT_DIR, { recursive: true });
