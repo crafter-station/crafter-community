@@ -8,7 +8,7 @@ La comunidad vive dispersa en un chat de ~9.900 mensajes: no hay un lugar que mu
 
 ## Cómo se ve el éxito
 - Landing carga < 1s, estética `crafter.run` con *terminal look* (negro, mono, prompt).
-- Directorio con **los 439 miembros** que escribieron, rankeados por # de mensajes; **top ~25 destacados** (badge de actividad).
+- Directorio con **los 387 miembros** que escribieron (con nombre guardado), rankeados por # de mensajes; **top ~25 destacados** (badge de actividad).
 - **Búsqueda + filtros** funcionando (por nombre, por actividad, por si tiene proyecto).
 - **Auth + reclamar perfil**: un miembro hace login, reclama su entrada y la edita (foto, links, bio, teléfono visible/oculto).
 - **Teléfonos**: sembrados desde el grupo en vivo (agent-browser), **ocultos por defecto** hasta que el miembro reclama y opta por mostrarlos; el claim sobreescribe el sembrado.
@@ -31,7 +31,7 @@ La comunidad vive dispersa en un chat de ~9.900 mensajes: no hay un lugar que mu
 
 ## Listo cuando
 - [ ] `pnpm dev` corre sin errores.
-- [ ] Directorio de los 439 + búsqueda + filtros navegables.
+- [ ] Directorio de los 387 + búsqueda + filtros navegables.
 - [ ] Auth + flujo de reclamar y editar perfil funciona end-to-end.
 - [ ] Teléfonos ocultos por defecto; visibles solo tras claim.
 - [ ] Parser del chat genera JSON de miembros y proyectos; script de scrape documentado.

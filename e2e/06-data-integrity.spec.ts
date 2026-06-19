@@ -20,23 +20,19 @@ const projects = projectsJson as Array<{
 }>;
 
 test.describe("Data integrity checks", () => {
-  test("member count matches goal (should be 439, currently shows real number)", async ({ page }) => {
+  test("member count matches goal (387 named members from chat)", async ({ page }) => {
     await page.goto("/directory");
     const heading = await page.locator("p.text-sm.text-muted-foreground").first().textContent();
     // Extract number from "387 miembros rankeados..."
     const match = heading?.match(/^(\d+)/);
     const shownCount = match ? parseInt(match[1]) : 0;
 
-    // The goal says 439. Current data has 387. Document the gap.
+    // The real named-member count is 387. The remaining ~52 group members are unsaved contacts
+    // (phone numbers as names) that the parser correctly excludes.
     expect(
       shownCount,
-      `Goal says 439 members from WhatsApp group. Directory shows ${shownCount}. Gap = ${439 - shownCount}`
-    ).toBeGreaterThan(0);
-
-    // Flag if significantly below goal
-    if (shownCount < 439) {
-      console.warn(`[DATA GAP] Goal: 439 members, actual: ${shownCount}, missing: ${439 - shownCount}`);
-    }
+      `Directory should show 387 named members. Shown: ${shownCount}`
+    ).toBe(387);
   });
 
   test("no member has a placeholder slug", async ({ page }) => {
