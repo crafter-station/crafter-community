@@ -41,13 +41,13 @@ export default function HomePage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/directory"
-            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
+            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             explorar directorio →
           </Link>
           <Link
             href="/claim"
-            className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
+            className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             reclamar perfil
           </Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/projects"
-              className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors font-mono"
+              className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors duration-150 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
             >
               ver todos ({projects.length}) →
             </Link>
@@ -95,7 +95,7 @@ export default function HomePage() {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-colors"
+                className="group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98]"
               >
                 <div className="flex items-start justify-between gap-2 mb-1">
                   <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors truncate">
@@ -125,7 +125,7 @@ export default function HomePage() {
         </p>
         <Link
           href="/claim"
-          className="inline-flex items-center gap-2 border border-emerald-400/30 text-emerald-400 font-mono text-sm px-4 py-2 rounded hover:bg-emerald-400/10 transition-colors"
+          className="inline-flex items-center gap-2 border border-emerald-400/30 text-emerald-400 font-mono text-sm px-4 py-2 rounded hover:bg-emerald-400/10 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
         >
           reclamar perfil →
         </Link>

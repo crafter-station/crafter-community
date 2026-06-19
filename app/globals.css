@@ -78,6 +78,15 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Utility: transition color props + transform together with custom ease */
+@layer utilities {
+  .transition-interactive {
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -96,12 +105,18 @@
     color: #34d399;
   }
 
-  /* Reduced motion */
+  /* Reduced motion — strip movement, keep opacity */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    /* Re-allow opacity transitions for non-motion feedback */
+    *:not([style*="transform"]) {
+      transition-property: opacity, color, background-color, border-color !important;
+      transition-duration: 150ms !important;
     }
   }
 

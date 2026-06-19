@@ -186,7 +186,7 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-5 rounded hover:bg-emerald-300 transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-5 rounded hover:bg-emerald-300 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isPending ? "guardando..." : "guardar cambios"}
         </button>

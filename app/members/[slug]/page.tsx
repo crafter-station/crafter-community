@@ -34,7 +34,7 @@ export default async function MemberPage({ params }: PageProps) {
     <div className="max-w-2xl mx-auto px-4 py-10">
       <Link
         href="/directory"
-        className="text-xs text-muted-foreground hover:text-emerald-400 font-mono transition-colors mb-8 inline-block"
+        className="text-xs text-muted-foreground hover:text-emerald-400 font-mono transition-colors duration-150 mb-8 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
       >
         ← directorio
       </Link>
@@ -105,7 +105,7 @@ export default async function MemberPage({ params }: PageProps) {
                 href={member.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-colors"
+                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
               >
                 github ↗
               </a>
@@ -115,7 +115,7 @@ export default async function MemberPage({ params }: PageProps) {
                 href={member.links.web}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-colors"
+                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
               >
                 web ↗
               </a>
@@ -125,7 +125,7 @@ export default async function MemberPage({ params }: PageProps) {
                 href={member.links.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-colors"
+                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
               >
                 twitter ↗
               </a>
@@ -135,7 +135,7 @@ export default async function MemberPage({ params }: PageProps) {
                 href={member.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-colors"
+                className="text-xs font-mono text-muted-foreground border border-border rounded px-2 py-1 hover:border-emerald-400/30 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
               >
                 linkedin ↗
               </a>
@@ -146,7 +146,7 @@ export default async function MemberPage({ params }: PageProps) {
         {!member.claimedBy && (
           <Link
             href="/claim"
-            className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 border border-emerald-400/20 rounded px-3 py-1.5 hover:bg-emerald-400/10 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 border border-emerald-400/20 rounded px-3 py-1.5 hover:bg-emerald-400/10 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             ¿eres tú? reclamar perfil →
           </Link>
@@ -164,7 +164,7 @@ export default async function MemberPage({ params }: PageProps) {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-3 bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-colors"
+                className="group flex items-start justify-between gap-3 bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98]"
               >
                 <div className="min-w-0">
                   <div className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors mb-0.5">
