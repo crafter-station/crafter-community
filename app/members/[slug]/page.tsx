@@ -46,7 +46,9 @@ export default async function MemberPage({ params }: PageProps) {
             <div className="text-xs text-emerald-400 font-mono mb-1">
               {">"} members/{slug}
             </div>
-            <h1 className="text-xl font-bold font-mono">{displayName}</h1>
+            <h1 className="text-xl font-bold font-mono" style={{ textWrap: "balance" }}>
+              {displayName}
+            </h1>
           </div>
           <div className="flex flex-col items-end gap-1">
             {member.badge === "top25" && (
@@ -76,7 +78,9 @@ export default async function MemberPage({ params }: PageProps) {
             <div className="text-xs text-muted-foreground font-mono">mensajes</div>
           </div>
           <div>
-            <div className="text-lg font-bold font-mono text-emerald-400 tabular-nums">{projects.length}</div>
+            <div className="text-lg font-bold font-mono text-emerald-400 tabular-nums">
+              {projects.length}
+            </div>
             <div className="text-xs text-muted-foreground font-mono">proyectos</div>
           </div>
           <div>
