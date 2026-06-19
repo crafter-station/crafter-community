@@ -1,12 +1,22 @@
-import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+
+const CLERK_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
+const IS_CLERK_CONFIGURED =
+  (CLERK_KEY.startsWith("pk_test_") || CLERK_KEY.startsWith("pk_live_")) &&
+  CLERK_KEY.length > 30 &&
+  !CLERK_KEY.includes("REPLACE_ME");
 
 const ClaimSchema = z.object({
   slug: z.string().min(1).max(100),
 });
 
 export async function POST(request: Request) {
+  if (!IS_CLERK_CONFIGURED) {
+    return NextResponse.json({ error: "No autenticado" }, { status: 401 });
+  }
+
+  const { auth } = await import("@clerk/nextjs/server");
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: "No autenticado" }, { status: 401 });
