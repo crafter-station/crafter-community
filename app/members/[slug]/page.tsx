@@ -34,7 +34,7 @@ export default async function MemberPage({ params }: PageProps) {
     <div className="max-w-2xl mx-auto px-4 py-10">
       <Link
         href="/directory"
-        className="text-xs text-muted-foreground hover:text-emerald-400 font-mono transition-colors duration-150 mb-8 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
+        className="text-xs text-muted-foreground hover:text-emerald-400 font-mono transition-interactive mb-8 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
       >
         ← directorio
       </Link>
