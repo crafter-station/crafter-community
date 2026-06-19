@@ -16,14 +16,14 @@ export function MemberCard({ member, className }: MemberCardProps) {
     <Link
       href={`/members/${member.slug}`}
       className={cn(
-        "group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-all duration-150",
+        "group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:opacity-80",
         className
       )}
     >
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="min-w-0">
           <span className="text-emerald-400 text-xs">{">"} </span>
-          <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors">
+          <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors" style={{ textWrap: "balance" } as React.CSSProperties}>
             {displayName}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function MemberCard({ member, className }: MemberCardProps) {
       </div>
 
       <div className="text-xs text-muted-foreground font-mono">
-        {member.messageCount} mensajes
+        <span className="tabular-nums">{member.messageCount}</span> mensajes
         {member.claimedBy && <span className="ml-2 text-emerald-400/70">• reclamado</span>}
       </div>
 

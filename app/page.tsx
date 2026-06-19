@@ -21,7 +21,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="mb-16">
         <div className="mb-2 text-emerald-400 text-xs font-mono">$ ./crafter-community --start</div>
-        <h1 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight mb-4">
+        <h1 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight mb-4" style={{ textWrap: "balance" } as React.CSSProperties}>
           <span className="text-emerald-400">&gt;_</span> crafter-community
         </h1>
         <p className="text-muted-foreground font-mono text-sm max-w-lg mb-8 leading-relaxed">
@@ -32,7 +32,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-border rounded overflow-hidden mb-8">
           {stats.map((s) => (
             <div key={s.label} className="bg-card px-4 py-3">
-              <div className="text-2xl font-bold font-mono text-emerald-400">{s.value}</div>
+              <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">{s.value}</div>
               <div className="text-xs text-muted-foreground font-mono">{s.label}</div>
             </div>
           ))}
@@ -41,13 +41,13 @@ export default function HomePage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/directory"
-            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-colors"
+            className="inline-flex items-center gap-2 bg-emerald-400 text-black font-mono text-sm font-bold px-4 py-2 rounded hover:bg-emerald-300 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             explorar directorio →
           </Link>
           <Link
             href="/claim"
-            className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
             reclamar perfil
           </Link>
@@ -62,7 +62,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/directory"
-            className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors font-mono"
+            className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors duration-150 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
           >
             ver todos ({members.length}) →
           </Link>

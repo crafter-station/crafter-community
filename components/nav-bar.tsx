@@ -26,8 +26,9 @@ export function NavBar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={cn(
-                "text-xs font-mono transition-colors hover:text-emerald-400",
+                "text-xs font-mono transition-colors duration-150 hover:text-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm",
                 pathname === link.href ? "text-emerald-400" : "text-muted-foreground"
               )}
             >
