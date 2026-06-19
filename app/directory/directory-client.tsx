@@ -95,7 +95,7 @@ export function DirectoryClient({ members, projectSlugs }: DirectoryClientProps)
               type="button"
               onClick={() => handleFilterChange(f.value)}
               className={cn(
-                "text-xs font-mono px-3 py-1.5 rounded border transition-colors",
+                "text-xs font-mono px-3 py-1.5 rounded border transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]",
                 filter === f.value
                   ? "border-emerald-400/50 text-emerald-400 bg-emerald-400/10"
                   : "border-border text-muted-foreground hover:border-emerald-400/30 hover:text-emerald-400/80"
@@ -134,7 +134,7 @@ export function DirectoryClient({ members, projectSlugs }: DirectoryClientProps)
               <button
                 type="button"
                 onClick={() => setPage((p) => p + 1)}
-                className="font-mono text-sm text-muted-foreground hover:text-emerald-400 transition-colors border border-border rounded px-4 py-2 hover:border-emerald-400/30"
+                className="font-mono text-sm text-muted-foreground hover:text-emerald-400 transition-[colors,transform] duration-150 border border-border rounded px-4 py-2 hover:border-emerald-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
               >
                 cargar más ({filtered.length - paginated.length} restantes)
               </button>

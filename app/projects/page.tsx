@@ -36,7 +36,7 @@ export default function ProjectsPage() {
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="mb-8">
         <div className="text-xs text-emerald-400 font-mono mb-1">// projects</div>
-        <h1 className="text-2xl font-bold font-mono tracking-tight mb-2">
+        <h1 className="text-2xl font-bold font-mono tracking-tight mb-2" style={{ textWrap: "balance" } as React.CSSProperties}>
           <span className="text-emerald-400">&gt;_</span> proyectos
         </h1>
         <p className="text-sm text-muted-foreground font-mono mb-4">
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block bg-card border border-border rounded p-4 hover:border-emerald-400/30 transition-all duration-150"
+            className="group block bg-card border border-border rounded p-4 hover:border-emerald-400/30 transition-[colors,transform] duration-150 active:scale-[0.98]"
           >
             <div className="flex items-start justify-between gap-2 mb-2">
               <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors">

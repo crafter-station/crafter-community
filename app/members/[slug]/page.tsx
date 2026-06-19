@@ -70,13 +70,13 @@ export default async function MemberPage({ params }: PageProps) {
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 mb-4 py-3 border-t border-b border-border">
           <div>
-            <div className="text-lg font-bold font-mono text-emerald-400">
+            <div className="text-lg font-bold font-mono text-emerald-400 tabular-nums">
               {member.messageCount}
             </div>
             <div className="text-xs text-muted-foreground font-mono">mensajes</div>
           </div>
           <div>
-            <div className="text-lg font-bold font-mono text-emerald-400">{projects.length}</div>
+            <div className="text-lg font-bold font-mono text-emerald-400 tabular-nums">{projects.length}</div>
             <div className="text-xs text-muted-foreground font-mono">proyectos</div>
           </div>
           <div>

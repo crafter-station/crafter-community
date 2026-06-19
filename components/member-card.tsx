@@ -16,7 +16,7 @@ export function MemberCard({ member, className }: MemberCardProps) {
     <Link
       href={`/members/${member.slug}`}
       className={cn(
-        "group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:opacity-80",
+        "group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]",
         className
       )}
     >

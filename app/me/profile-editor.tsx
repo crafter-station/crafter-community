@@ -99,7 +99,7 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
           onChange={handleChange("bio")}
           placeholder="qué construís, qué sabés, qué buscás..."
           rows={3}
-          className="w-full bg-card border border-border rounded p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-emerald-400/50 resize-none"
+          className="w-full bg-card border border-border rounded p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus-visible:border-emerald-400/50 focus-visible:ring-2 focus-visible:ring-ring/50 resize-none transition-colors duration-150"
         />
       </div>
 
@@ -155,13 +155,16 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
           </div>
           <button
             type="button"
+            role="switch"
+            aria-checked={form.phoneVisible}
+            aria-label="mostrar teléfono"
             onClick={handleToggle("phoneVisible")}
-            className={`relative w-10 h-5 rounded-full transition-colors ${
+            className={`relative w-10 h-5 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
               form.phoneVisible ? "bg-emerald-400" : "bg-zinc-700"
             }`}
           >
             <span
-              className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+              className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-150 ${
                 form.phoneVisible ? "translate-x-5" : "translate-x-0"
               }`}
             />
@@ -183,7 +186,7 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-5 rounded hover:bg-emerald-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-emerald-400 text-black font-mono text-sm font-bold py-2 px-5 rounded hover:bg-emerald-300 transition-[colors,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isPending ? "guardando..." : "guardar cambios"}
         </button>

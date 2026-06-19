@@ -72,6 +72,12 @@
   --sidebar-ring: oklch(0.74 0.17 158);
 }
 
+/* Custom easing curves */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -83,10 +89,6 @@
     @apply font-mono;
     color-scheme: dark;
   }
-
-  /* Custom easing curves */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Terminal prompt styling */
   .prompt::before {
