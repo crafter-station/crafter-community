@@ -105,7 +105,7 @@
     color: #34d399;
   }
 
-  /* Reduced motion — strip movement, keep opacity */
+  /* Reduced motion — strip movement, keep opacity/color feedback */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -113,8 +113,8 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    /* Re-allow opacity transitions for non-motion feedback */
-    *:not([style*="transform"]) {
+    /* Re-allow non-motion transitions for interactive feedback */
+    *, *::before, *::after {
       transition-property: opacity, color, background-color, border-color !important;
       transition-duration: 150ms !important;
     }

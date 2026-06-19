@@ -93,8 +93,9 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
 
       {/* Bio */}
       <div>
-        <Label className="font-mono text-xs text-muted-foreground mb-1.5 block">bio</Label>
+        <Label htmlFor="profile-bio" className="font-mono text-xs text-muted-foreground mb-1.5 block">bio</Label>
         <textarea
+          id="profile-bio"
           value={form.bio}
           onChange={handleChange("bio")}
           placeholder="qué construís, qué sabés, qué buscás..."
@@ -105,8 +106,9 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
 
       {/* Photo */}
       <div>
-        <Label className="font-mono text-xs text-muted-foreground mb-1.5 block">foto (URL)</Label>
+        <Label htmlFor="profile-photo" className="font-mono text-xs text-muted-foreground mb-1.5 block">foto (URL)</Label>
         <Input
+          id="profile-photo"
           value={form.photoUrl}
           onChange={handleChange("photoUrl")}
           placeholder="https://..."
@@ -129,8 +131,9 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
             },
           ].map(({ key, label, placeholder }) => (
             <div key={key}>
-              <Label className="font-mono text-xs text-muted-foreground mb-1 block">{label}</Label>
+              <Label htmlFor={`profile-link-${key}`} className="font-mono text-xs text-muted-foreground mb-1 block">{label}</Label>
               <Input
+                id={`profile-link-${key}`}
                 value={form[key]}
                 onChange={handleChange(key)}
                 placeholder={placeholder}
