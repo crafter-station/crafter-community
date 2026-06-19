@@ -62,7 +62,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/directory"
-            className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors duration-150 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
+            className="text-xs text-muted-foreground hover:text-emerald-400 transition-interactive font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
           >
             ver todos ({members.length}) →
           </Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/projects"
-              className="text-xs text-muted-foreground hover:text-emerald-400 transition-colors duration-150 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
+              className="text-xs text-muted-foreground hover:text-emerald-400 transition-interactive font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm"
             >
               ver todos ({projects.length}) →
             </Link>

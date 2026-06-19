@@ -100,7 +100,7 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
           onChange={handleChange("bio")}
           placeholder="qué construís, qué sabés, qué buscás..."
           rows={3}
-          className="w-full bg-card border border-border rounded p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus-visible:border-emerald-400/50 focus-visible:ring-2 focus-visible:ring-ring/50 resize-none transition-colors duration-150"
+          className="w-full bg-card border border-border rounded p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus-visible:border-emerald-400/50 focus-visible:ring-2 focus-visible:ring-ring/50 resize-none transition-interactive"
         />
       </div>
 
@@ -162,7 +162,7 @@ export function ProfileEditor({ member }: ProfileEditorProps) {
             aria-checked={form.phoneVisible}
             aria-label="mostrar teléfono"
             onClick={handleToggle("phoneVisible")}
-            className={`relative w-10 h-5 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+            className={`relative w-10 h-5 rounded-full transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
               form.phoneVisible ? "bg-emerald-400" : "bg-zinc-700"
             }`}
           >
