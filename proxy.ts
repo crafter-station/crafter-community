@@ -21,16 +21,26 @@ function buildProxy() {
     });
   }
 
-  // Fallback: simple redirect for protected routes when Clerk isn't configured
+  // Fallback: simple redirect/guard for protected routes when Clerk isn't configured
   return function proxy(req: NextRequest) {
     const pathname = req.nextUrl.pathname;
+    // API routes that call auth() must return 401 here — without clerkMiddleware running,
+    // auth() throws "Clerk can't detect usage of clerkMiddleware()" causing a 500.
+    const isProtectedApi =
+      pathname === "/api/claim" ||
+      pathname.startsWith("/api/claim/") ||
+      pathname === "/api/profile" ||
+      pathname.startsWith("/api/profile/");
+    if (isProtectedApi) {
+      return NextResponse.json({ error: "No autenticado" }, { status: 401 });
+    }
     // Exact match for /me and /claim (not /members, not /claiming, etc.)
-    const isProtected =
+    const isProtectedPage =
       pathname === "/me" ||
       pathname.startsWith("/me/") ||
       pathname === "/claim" ||
       pathname.startsWith("/claim/");
-    if (isProtected) {
+    if (isProtectedPage) {
       const signInUrl = new URL("/sign-in", req.url);
       signInUrl.searchParams.set("redirect_url", pathname);
       return NextResponse.redirect(signInUrl);

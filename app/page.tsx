@@ -9,10 +9,12 @@ export default function HomePage() {
   const projects = getAllProjects();
   const top = getTopMembers(6);
 
+  const top25Count = members.filter((m) => m.badge === "top25").length;
+
   const stats = [
     { label: "builders", value: members.length },
     { label: "proyectos", value: projects.length },
-    { label: "top activos", value: 25 },
+    { label: "top activos", value: top25Count },
     { label: "mensajes", value: "9.8k" },
   ];
 

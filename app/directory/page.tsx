@@ -1,5 +1,6 @@
-import { getAllMembers, getAllProjects } from "@/lib/members";
+import { getAllMembers, getAllProjects, getTopMembers } from "@/lib/members";
 import { DirectoryClient } from "./directory-client";
+import { CommunityStatsBanner } from "@/components/community-stats-banner";
 
 export const metadata = {
   title: "directorio · crafter-community",
@@ -10,6 +11,13 @@ export default function DirectoryPage() {
   const members = getAllMembers();
   const projects = getAllProjects();
   const projectSlugs = new Set(projects.map((p) => p.authorSlug));
+  const top5 = getTopMembers(5).map((m) => ({
+    name: m.name.replace(/^~\s*/, "").trim(),
+    messageCount: m.messageCount,
+    badge: m.badge,
+  }));
+  const activeCount = members.filter((m) => m.badge === "active").length;
+  const top25Count = members.filter((m) => m.badge === "top25").length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
@@ -21,6 +29,15 @@ export default function DirectoryPage() {
         <p className="text-sm text-muted-foreground font-mono">
           {members.length} miembros rankeados por actividad · datos reales del chat
         </p>
+      </div>
+
+      <div className="mb-6">
+        <CommunityStatsBanner
+          totalMembers={members.length}
+          top5={top5}
+          activeCount={activeCount}
+          top25Count={top25Count}
+        />
       </div>
 
       <DirectoryClient members={members} projectSlugs={[...projectSlugs]} />

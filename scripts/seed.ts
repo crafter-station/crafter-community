@@ -69,6 +69,12 @@ async function main() {
   }
   console.log(`Seeded ${membersSeeded} members`);
 
+  // authorSlug es FK a members.slug; si el autor no es un miembro conocido,
+  // dejamos el slug en null (preservamos authorName) para no violar la FK.
+  const memberSlugs = new Set(
+    (membersData as schema.NewMember[]).map((m) => m.slug),
+  );
+
   console.log("Seeding projects...");
   let projectsSeeded = 0;
   for (const p of projectsData as Array<{
@@ -86,7 +92,7 @@ async function main() {
         title: p.title,
         source: p.source as schema.Project["source"],
         authorName: p.authorName,
-        authorSlug: p.authorSlug,
+        authorSlug: memberSlugs.has(p.authorSlug) ? p.authorSlug : null,
         context: p.context,
       })
       .onConflictDoNothing();
