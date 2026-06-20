@@ -1,6 +1,11 @@
-import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+
+const CLERK_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
+const IS_CLERK_CONFIGURED =
+  (CLERK_KEY.startsWith("pk_test_") || CLERK_KEY.startsWith("pk_live_")) &&
+  CLERK_KEY.length > 30 &&
+  !CLERK_KEY.includes("REPLACE_ME");
 
 const ProfileSchema = z.object({
   slug: z.string().min(1).max(100),
@@ -18,6 +23,11 @@ const ProfileSchema = z.object({
 });
 
 export async function PATCH(request: Request) {
+  if (!IS_CLERK_CONFIGURED) {
+    return NextResponse.json({ error: "No autenticado" }, { status: 401 });
+  }
+
+  const { auth } = await import("@clerk/nextjs/server");
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: "No autenticado" }, { status: 401 });
@@ -45,7 +55,6 @@ export async function PATCH(request: Request) {
       const { db, members } = await import("@/db");
       const { eq, and } = await import("drizzle-orm");
 
-      // Verify ownership
       const existing = await db.query.members.findFirst({
         where: eq(members.slug, slug),
       });
@@ -80,7 +89,6 @@ export async function PATCH(request: Request) {
     }
   }
 
-  // Fallback: DB not configured
   console.log(`[profile] userId=${userId} updated slug=${slug}`);
   return NextResponse.json({ ok: true, warning: "DB not configured" });
 }
