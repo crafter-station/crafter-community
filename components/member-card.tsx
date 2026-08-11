@@ -13,13 +13,19 @@ export function MemberCard({ member, className }: MemberCardProps) {
   const isActive = member.badge === "active";
 
   return (
-    <Link
-      href={`/members/${member.slug}`}
+    <div
       className={cn(
-        "group block bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]",
+        "group relative bg-card border border-border rounded p-3 hover:border-emerald-400/30 transition-interactive active:scale-[0.97]",
         className
       )}
     >
+      {/* Stretched link covers the whole card — keyboard/AT users navigate here */}
+      <Link
+        href={`/members/${member.slug}`}
+        className="absolute inset-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        aria-label={`Ver perfil de ${displayName}`}
+      />
+
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="min-w-0">
           <span className="text-emerald-400 text-xs">{">"} </span>
@@ -51,29 +57,53 @@ export function MemberCard({ member, className }: MemberCardProps) {
       )}
 
       {member.links && Object.keys(member.links).length > 0 && (
-        <div className="flex gap-2 mt-2">
+        <div className="relative z-10 flex gap-2 mt-2">
           {member.links.github && (
-            <span className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5">
+            <a
+              href={member.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`GitHub de ${displayName}`}
+              className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5 hover:border-emerald-400/40 hover:text-emerald-400/80 transition-colors"
+            >
               gh
-            </span>
+            </a>
           )}
           {member.links.web && (
-            <span className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5">
+            <a
+              href={member.links.web}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Web de ${displayName}`}
+              className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5 hover:border-emerald-400/40 hover:text-emerald-400/80 transition-colors"
+            >
               web
-            </span>
+            </a>
           )}
           {member.links.twitter && (
-            <span className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5">
+            <a
+              href={member.links.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Twitter/X de ${displayName}`}
+              className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5 hover:border-emerald-400/40 hover:text-emerald-400/80 transition-colors"
+            >
               tw
-            </span>
+            </a>
           )}
           {member.links.linkedin && (
-            <span className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5">
+            <a
+              href={member.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`LinkedIn de ${displayName}`}
+              className="text-[10px] font-mono text-muted-foreground border border-border rounded px-1 py-0.5 hover:border-emerald-400/40 hover:text-emerald-400/80 transition-colors"
+            >
               li
-            </span>
+            </a>
           )}
         </div>
       )}
-    </Link>
+    </div>
   );
 }
