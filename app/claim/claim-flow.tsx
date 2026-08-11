@@ -63,8 +63,12 @@ export function ClaimFlow({ members, userId }: ClaimFlowProps) {
 
   if (step === "done") {
     return (
-      <div className="bg-card border border-emerald-400/20 rounded p-6 text-center">
-        <div className="text-emerald-400 font-mono text-2xl mb-2">✓</div>
+      <div
+        role="status"
+        aria-live="polite"
+        className="bg-card border border-emerald-400/20 rounded p-6 text-center"
+      >
+        <div className="text-emerald-400 font-mono text-2xl mb-2" aria-hidden="true">✓</div>
         <div className="font-mono text-sm">Perfil reclamado. Redirigiendo a tu perfil...</div>
       </div>
     );
