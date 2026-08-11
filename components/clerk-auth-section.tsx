@@ -55,7 +55,7 @@ export function ClerkAuthSection() {
         <div className="flex items-center gap-3">
           <Link
             href="/claim"
-            className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-colors duration-150"
+            className="text-xs font-mono text-muted-foreground hover:text-emerald-400 transition-interactive"
           >
             claim_profile
           </Link>

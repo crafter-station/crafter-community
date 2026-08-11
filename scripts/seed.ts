@@ -7,10 +7,9 @@
  * Requiere DATABASE_URL en .env.local
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-// Load .env.local before importing db (tsx doesn't auto-load env files)
 const envPath = path.join(process.cwd(), ".env.local");
 try {
   const envContent = readFileSync(envPath, "utf-8");
@@ -23,11 +22,11 @@ try {
     const value = trimmed
       .slice(eq + 1)
       .trim()
-      .replace(/^["']|["']$/g, "");
+      .replace(/^["'"]|["'"]$/g, "");
     if (key && !process.env[key]) process.env[key] = value;
   }
 } catch {
-  // .env.local not found, rely on process.env
+  // .env.local not found
 }
 
 import { neon } from "@neondatabase/serverless";
@@ -40,11 +39,29 @@ const dbUrl = process.env.DATABASE_URL;
 if (!dbUrl) throw new Error("DATABASE_URL not set");
 const db = drizzle(neon(dbUrl), { schema });
 
+// Cargar data/phones.json si existe (generado por scripts/scrape-phones.ts)
+// Gitignored - nunca commitar, contiene PII.
+// Formato: [{ slug: string, name: string, phone: string }]
+const phonesPath = path.join(process.cwd(), "data", "phones.json");
+const phoneBySlug = new Map<string, string>();
+
+if (existsSync(phonesPath)) {
+  const phonesRaw: Array<{ slug: string; name: string; phone: string }> = JSON.parse(
+    readFileSync(phonesPath, "utf-8")
+  );
+  for (const entry of phonesRaw) {
+    if (entry.slug && entry.phone) phoneBySlug.set(entry.slug, entry.phone);
+  }
+  console.log(`Loaded ${phoneBySlug.size} phone entries from data/phones.json`);
+} else {
+  console.log("data/phones.json not found - seeding without phones. Run pnpm scrape-phones first.");
+}
+
 async function main() {
   console.log("Seeding members...");
-
   let membersSeeded = 0;
   for (const m of membersData as schema.NewMember[]) {
+    const phone = phoneBySlug.get(m.slug as string) ?? null;
     await db
       .insert(schema.members)
       .values({
@@ -54,7 +71,8 @@ async function main() {
         badge: m.badge as "top25" | "active" | null | undefined,
         firstSeen: m.firstSeen,
         lastSeen: m.lastSeen,
-        phoneVisible: false,
+        phone,
+        phoneVisible: false, // oculto por defecto hasta que el miembro reclama su perfil
       })
       .onConflictDoUpdate({
         target: schema.members.slug,
@@ -62,12 +80,13 @@ async function main() {
           messageCount: m.messageCount,
           badge: m.badge as "top25" | "active" | null | undefined,
           lastSeen: m.lastSeen,
+          ...(phone !== null ? { phone } : {}),
           updatedAt: new Date(),
         },
       });
     membersSeeded++;
   }
-  console.log(`Seeded ${membersSeeded} members`);
+  console.log(`Seeded ${membersSeeded} members (${phoneBySlug.size} with phone)`);
 
   // authorSlug es FK a members.slug; si el autor no es un miembro conocido,
   // dejamos el slug en null (preservamos authorName) para no violar la FK.
@@ -99,7 +118,6 @@ async function main() {
     projectsSeeded++;
   }
   console.log(`Seeded ${projectsSeeded} projects`);
-
   console.log("Done!");
   process.exit(0);
 }
