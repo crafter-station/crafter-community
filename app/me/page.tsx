@@ -48,7 +48,7 @@ export default async function MePage() {
         </h1>
         <p className="text-sm text-muted-foreground font-mono">
           Editar{" "}
-          <Link href={`/members/${myMember.slug}`} className="text-emerald-400 hover:underline">
+          <Link href={`/members/${myMember.slug}`} className="text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm">
             /members/{myMember.slug}
           </Link>
         </p>
