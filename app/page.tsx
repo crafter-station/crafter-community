@@ -48,6 +48,12 @@ export default function HomePage() {
             explorar directorio →
           </Link>
           <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
+          >
+            ver proyectos →
+          </Link>
+          <Link
             href="/claim"
             className="inline-flex items-center gap-2 border border-border font-mono text-sm px-4 py-2 rounded hover:border-emerald-400/50 hover:text-emerald-400 transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
           >
