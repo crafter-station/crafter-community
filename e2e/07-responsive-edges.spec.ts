@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.describe("Responsive + Edge cases", () => {
   test("homepage loads on mobile viewport (375x812)", async ({ page }) => {
@@ -67,10 +67,7 @@ test.describe("Responsive + Edge cases", () => {
     const count = await statValues.count();
     for (let i = 0; i < count; i++) {
       const text = await statValues.nth(i).textContent();
-      expect(
-        text?.trim(),
-        `Stat value at index ${i} should not be empty/undefined`
-      ).toBeTruthy();
+      expect(text?.trim(), `Stat value at index ${i} should not be empty/undefined`).toBeTruthy();
       expect(text?.includes("NaN"), "Stat value should not be NaN").toBe(false);
       expect(text?.includes("undefined"), "Stat value should not be undefined").toBe(false);
     }
@@ -106,42 +103,35 @@ test.describe("Responsive + Edge cases", () => {
     await expect(page.locator("h1")).toContainText("Cris IA Hackaton");
   });
 
-  test("[BUG] mobile viewport has no navigation links (nav is hidden on sm)", async ({ page }) => {
-    // BUG: NavBar uses 'hidden sm:flex' — on mobile the nav is hidden with no hamburger menu
-    // Users on mobile have no way to navigate to /directory or /projects via nav
+  test("mobile viewport has hamburger menu that reveals nav links", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
-    const nav = page.locator("nav");
-    // The nav exists in DOM but is CSS-hidden — inaccessible to mobile users
-    const isVisible = await nav.isVisible();
-    expect(
-      isVisible,
-      "BUG: nav is hidden on mobile (class='hidden sm:flex'). No hamburger menu exists."
-    ).toBe(false);
-    // There should be a hamburger or mobile menu — there is NOT
-    const hamburger = page.locator('[aria-label="menu"], [aria-label="navegación"], button[class*="hamburger"], button[class*="menu"]');
-    const hamburgerCount = await hamburger.count();
-    expect(
-      hamburgerCount,
-      "BUG: No hamburger/mobile menu found on mobile viewport. Nav links are inaccessible."
-    ).toBe(0); // this passes as a BUG assertion — should be > 0 once fixed
+    // Desktop nav is CSS-hidden on mobile
+    const desktopNav = page.locator("nav").first();
+    await expect(desktopNav).not.toBeVisible();
+    // Hamburger button must be present and accessible
+    const hamburger = page.locator('[aria-label="navegación"]');
+    await expect(hamburger, "Hamburger button must be visible on mobile").toBeVisible();
+    // Opening the menu exposes nav links
+    await hamburger.click();
+    const mobileMenu = page.locator("#mobile-menu");
+    await expect(mobileMenu).toBeVisible();
+    await expect(mobileMenu.locator('a[href="/directory"]')).toBeVisible();
+    await expect(mobileMenu.locator('a[href="/projects"]')).toBeVisible();
   });
 
-  test("directory and projects links accessible without nav on mobile", async ({ page }) => {
-    // Since nav is hidden on mobile, check if there are other ways to reach /directory
+  test("directory and projects links accessible via hamburger menu on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
-    // The homepage hero has 'explorar directorio' CTA button
-    const ctaBtn = page.locator("text=explorar directorio →");
-    await expect(ctaBtn, "CTA button on homepage should be the only mobile path to /directory").toBeVisible();
-    // There's no /projects link anywhere on mobile homepage
-    const projectsLink = page.locator('a[href="/projects"]');
-    const count = await projectsLink.count();
-    // On mobile, the nav links (including /projects) are hidden
-    // The footer has no /projects link either
-    // So /projects is only reachable by typing the URL directly on mobile
-    if (count === 0) {
-      console.warn("[BUG] /projects is unreachable on mobile — nav hidden, no CTA or footer link");
-    }
+    // Open the mobile hamburger menu
+    const hamburger = page.locator('[aria-label="navegación"]');
+    await hamburger.click();
+    // Both /directory and /projects are now reachable
+    const mobileMenu = page.locator("#mobile-menu");
+    await expect(mobileMenu.locator('a[href="/directory"]')).toBeVisible();
+    await expect(mobileMenu.locator('a[href="/projects"]')).toBeVisible();
+    // Navigate to /projects via the mobile menu
+    await mobileMenu.locator('a[href="/projects"]').click();
+    await expect(page).toHaveURL("/projects");
   });
 });
