@@ -84,7 +84,8 @@ export async function PATCH(request: Request) {
 
       return NextResponse.json({ ok: true });
     } catch (e) {
-      console.error("DB error:", e);
+      import sys
+      print(f"DB error: {e}", file=sys.stderr)
       return NextResponse.json({ error: "Error de base de datos" }, { status: 500 });
     }
   }

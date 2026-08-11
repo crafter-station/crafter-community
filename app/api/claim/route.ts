@@ -75,6 +75,6 @@ export async function POST(request: Request) {
   }
 
   // Fallback: DB not configured yet — return success for local dev
-  console.log(`[claim] userId=${userId} claimed slug=${slug} (DB not configured)`);
+  console.log(`[claim] userId=\${userId} claimed slug=\${slug} (DB not configured)`);
   return NextResponse.json({ ok: true, slug, warning: "DB not configured" });
 }
