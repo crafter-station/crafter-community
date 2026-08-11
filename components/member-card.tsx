@@ -23,7 +23,7 @@ export function MemberCard({ member, className }: MemberCardProps) {
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="min-w-0">
           <span className="text-emerald-400 text-xs">{">"} </span>
-          <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-colors truncate">
+          <span className="font-mono text-sm font-bold group-hover:text-emerald-400 transition-interactive truncate">
             {displayName}
           </span>
         </div>

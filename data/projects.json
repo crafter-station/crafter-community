@@ -288,8 +288,8 @@
     "context": "para ordenar comida https://github.com/crafter-station/rappi-cli\r"
   },
   {
-    "url": "https://github.com/Lourdes1604/pumble-cli.git",
-    "title": "pumble-cli.git",
+    "url": "https://github.com/Lourdes1604/pumble-cli",
+    "title": "pumble-cli",
     "source": "other",
     "authorName": "~ Lourdes Iturria",
     "authorSlug": "lourdes-iturria",
@@ -326,14 +326,6 @@
     "authorName": "~ hiram.dev",
     "authorSlug": "hiramdev",
     "context": "https://comparador-2026.vercel.app/\r"
-  },
-  {
-    "url": "https://github.com/orgs/crafter-station",
-    "title": "crafter-station",
-    "source": "other",
-    "authorName": "Cris IA Hackaton",
-    "authorSlug": "cris-ia-hackaton",
-    "context": "el pan de cada día: https://github.com/orgs/crafter-station/repositories\r"
   },
   {
     "url": "https://github.com/luistriana032006/Helechoson",
@@ -382,14 +374,6 @@
     "authorName": "~ Diego",
     "authorSlug": "diego",
     "context": "@⁨~Richard⁩ @⁨Legalize Ln | Eduardo Telaya⁩ comparto repo, hay un pull request abierto con un test de lo que logré hasta el momento https://github.com/fxckcode/ai-code-review\r"
-  },
-  {
-    "url": "https://github.com/duolahypercho/fusion-fable",
-    "title": "fusion-fable",
-    "source": "other",
-    "authorName": "~ .",
-    "authorSlug": "",
-    "context": "https://github.com/duolahypercho/fusion-fable\r"
   },
   {
     "url": "https://github.com/camilocbarrera/croma-claude",
